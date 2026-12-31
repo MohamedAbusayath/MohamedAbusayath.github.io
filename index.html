@@ -1646,70 +1646,76 @@
       let activeLayerFilter = null;
 
       // Diamond orbit setup: every node follows the exact SVG diamond
-      // assigned to its layer. The CSS animation moves offset-distance from
-      // 0% to 100%, so nodes never drift away from their diamond path.
+      // Continuous Diamond Orbit Path (rAF for 100% cross-browser & mobile accuracy)
       const ringRadii = { '1': 175, '2': 250, '3': 325, '4': 400, '5': 470 };
-      const ringDurations = { '1': 38, '2': 42, '3': 46, '4': 50, '5': 54 };
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const ringDurations = { '1': 35000, '2': 42000, '3': 48000, '4': 55000, '5': 55000 };
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function updateOrbitPaths() {
-        const width = stage.clientWidth;
-        const height = stage.clientHeight;
-        if (!width || !height) return;
+      const orbitItems = [];
+      const itemByNode = new Map();
+      Object.keys(ringRadii).forEach(layer => {
+        const layerNodes = nodes.filter(n => n.dataset.layer === layer);
+        const duration = ringDurations[layer];
+        layerNodes.forEach((node, idx) => {
+          const item = {
+            node,
+            layer,
+            duration,
+            progress: idx / layerNodes.length,
+            paused: false
+          };
+          orbitItems.push(item);
+          itemByNode.set(node, item);
+        });
+      });
 
-        // The desktop map uses a square 1000 × 1000 SVG coordinate system.
-        // Scale the diamond paths to the rendered stage dimensions.
-        if (window.innerWidth <= 720) {
-          nodes.forEach(node => {
-            node.style.removeProperty('--orbit-path');
-            node.style.removeProperty('--orbit-duration');
-            node.style.removeProperty('--orbit-delay');
-            node.style.removeProperty('--orbit-distance');
-          });
-          return;
+      function getDiamondPoint(t, cx, cy, r) {
+        const p = ((t % 1) + 1) % 1;
+        if (p < 0.25) {
+          const u = p / 0.25;
+          return { x: cx + r * u, y: cy - r + r * u };
+        } else if (p < 0.5) {
+          const u = (p - 0.25) / 0.25;
+          return { x: cx + r - r * u, y: cy + r * u };
+        } else if (p < 0.75) {
+          const u = (p - 0.5) / 0.25;
+          return { x: cx - r * u, y: cy + r - r * u };
+        } else {
+          const u = (p - 0.75) / 0.25;
+          return { x: cx - r + r * u, y: cy - r * u };
+        }
+      }
+
+      let lastTime = performance.now();
+      function animateOrbits(now) {
+        const dt = Math.min(now - lastTime, 100);
+        lastTime = now;
+        const size = stage.clientWidth;
+
+        if (size > 0) {
+          const scale = size / 1000;
+          const cx = 500 * scale;
+          const cy = 500 * scale;
+
+          for (let i = 0; i < orbitItems.length; i++) {
+            const item = orbitItems[i];
+            const isPaused = item.paused || item.node.classList.contains('is-selected');
+            if (!reducedMotion && !isPaused) {
+              item.progress = (item.progress + dt / item.duration) % 1;
+            }
+            const r = ringRadii[item.layer] * scale;
+            const pt = getDiamondPoint(item.progress, cx, cy, r);
+            const s = isPaused ? 1.14 : 1;
+            item.node.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0) translate(-50%, -50%) scale(${s})`;
+          }
         }
 
-        const scaleX = width / 1000;
-        const scaleY = height / 1000;
-        const cx = width / 2;
-        const cy = height / 2;
-
-        Object.entries(ringRadii).forEach(([layer, radius]) => {
-          const rx = radius * scaleX;
-          const ry = radius * scaleY;
-          const pathData =
-            `M ${cx} ${cy - ry} ` +
-            `L ${cx + rx} ${cy} ` +
-            `L ${cx} ${cy + ry} ` +
-            `L ${cx - rx} ${cy} Z`;
-
-          const layerNodes = nodes.filter(node => node.dataset.layer === layer);
-          const duration = ringDurations[layer];
-
-          layerNodes.forEach((node, index) => {
-            node.style.setProperty('--orbit-path', `path("${pathData}")`);
-            node.style.setProperty('--orbit-duration', `${duration}s`);
-            // Spread icons evenly around the complete diamond perimeter.
-            node.style.setProperty('--orbit-delay',
-              `${-((index / layerNodes.length) * duration).toFixed(3)}s`);
-            node.style.setProperty('--orbit-distance',
-              `${(index / layerNodes.length) * 100}%`);
-          });
-        });
+        if (!reducedMotion) {
+          requestAnimationFrame(animateOrbits);
+        }
       }
 
-      updateOrbitPaths();
-      if (typeof ResizeObserver !== 'undefined') {
-        const orbitResizeObserver = new ResizeObserver(updateOrbitPaths);
-        orbitResizeObserver.observe(stage);
-      } else {
-        window.addEventListener('resize', updateOrbitPaths, { passive: true });
-      }
-
-      // Recalculate if the user changes the operating-system motion setting.
-      if (reducedMotion.addEventListener) {
-        reducedMotion.addEventListener('change', updateOrbitPaths);
-      }
+      requestAnimationFrame(animateOrbits);
 
       function highlightLayer(layer) {
         if (!layer) {
@@ -1737,13 +1743,13 @@
       nodes.forEach(node => {
         node.setAttribute('aria-pressed', 'false');
 
-        node.addEventListener('mouseenter', () => {
+        node.addEventListener('mouseenter', () => { const it = itemByNode.get(node); if (it) it.paused = true;
           highlightLayer(node.dataset.layer);
           if (!pinnedNode) {
           }
         });
 
-        node.addEventListener('mouseleave', () => {
+        node.addEventListener('mouseleave', () => { const it = itemByNode.get(node); if (it) it.paused = false;
           if (activeLayerFilter) {
             highlightLayer(activeLayerFilter);
           } else if (pinnedNode) {
@@ -1753,13 +1759,13 @@
           }
         });
 
-        node.addEventListener('focus', () => {
+        node.addEventListener('focus', () => { const it = itemByNode.get(node); if (it) it.paused = true;
           highlightLayer(node.dataset.layer);
           if (!pinnedNode) {
           }
         });
 
-        node.addEventListener('blur', () => {
+        node.addEventListener('blur', () => { const it = itemByNode.get(node); if (it) it.paused = false;
           if (!pinnedNode && !activeLayerFilter) {
             highlightLayer(null);
           }

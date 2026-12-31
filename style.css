@@ -1950,62 +1950,46 @@ h2 {
 }
 
 @media (max-width: 720px) {
-  #Skills .diamond-legend {
-    display: none;
+  #Skills {
+    padding: 48px 12px;
   }
 
   #Skills .diamond-stage {
-    aspect-ratio: auto;
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    padding: 12px 0;
-  }
-
-  #Skills .diamond-svg {
-    display: none;
+    width: min(94vw, 420px);
+    aspect-ratio: 1 / 1;
   }
 
   #Skills .diamond-core {
-    position: static;
-    transform: rotate(0deg);
-    width: 100%;
-    height: auto;
-    padding: 14px 18px;
+    width: clamp(68px, 19vw, 84px);
+    height: clamp(68px, 19vw, 84px);
     border-radius: 14px;
-    box-shadow: 0 4px 14px var(--color-shadow);
-    margin-bottom: 6px;
+    box-shadow: 0 6px 18px rgba(23, 23, 23, 0.1), 0 0 0 4px rgba(227, 240, 163, 0.45);
   }
 
-  #Skills .diamond-core-inner {
-    transform: rotate(0deg);
-  }
-
-  #Skills .diamond-core-title br {
-    display: none;
+  #Skills .diamond-core-title {
+    font-size: clamp(0.56rem, 2.1vw, 0.7rem);
   }
 
   #Skills .tech-node {
-    position: static;
-    offset-path: none;
-    offset-distance: 0%;
-    offset-position: normal;
-    animation: none;
-    transform: none;
-    scale: 1;
-    left: auto;
-    top: auto;
-    padding: 8px 13px;
-    font-size: 0.82rem;
+    width: clamp(28px, 7.6vw, 34px);
+    height: clamp(28px, 7.6vw, 34px);
   }
 
-  #Skills .tech-node:hover,
-  #Skills .tech-node:focus-visible,
-  #Skills .tech-node.is-selected {
-    transform: translateY(-2px);
-    scale: 1;
+  #Skills .tech-node img,
+  #Skills .tech-node svg,
+  #Skills .tech-lettermark {
+    width: clamp(14px, 3.8vw, 17px);
+    height: clamp(14px, 3.8vw, 17px);
+    font-size: 0.62rem;
+  }
+
+  #Skills .tech-node > i {
+    font-size: clamp(0.72rem, 2.2vw, 0.85rem);
+  }
+
+  #Skills .tech-node > span:not(.tech-lettermark) {
+    font-size: 0.7rem;
+    padding: 4px 8px;
   }
 }
 
