@@ -685,190 +685,306 @@
       </div>
     </section>
 
-    <!-- ===== SKILLS SECTION ===== -->
+    <!-- ===== SKILLS SECTION: INTERACTIVE DIAMOND TECH MAP ===== -->
     <section id="Skills" class="skills-section" aria-labelledby="skills-title">
-      <h2 id="skills-title">Technical Arsenal</h2>
-      <p class="skills-intro">Technologies, tools and platforms I use to build modern backend applications.</p>
-      <div class="skills-grid">
-        <article class="skill-group skill-group--primary" aria-labelledby="skills-backend">
-          <div class="skill-group-heading">
-            <h3 id="skills-backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Development</h3>
-            <span class="skill-group-label">Primary focus</span>
-          </div>
-          <div class="tech-grid">
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Node.js">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Node.js</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Express.js">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Express.js</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="JavaScript">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">JavaScript</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="TypeScript">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">TypeScript</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="REST APIs">
-              <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
-              <span class="tech-tooltip" aria-hidden="true">REST APIs</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="WebSockets">
-              <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
-              <span class="tech-tooltip" aria-hidden="true">WebSockets</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Socket.IO">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Socket.IO</span>
-            </div>
-          </div>
-        </article>
+      <div class="skills-header">
+        <span class="skills-eyebrow">Architecture &amp; Stack</span>
+        <h2 id="skills-title">Technical Ecosystem</h2>
+        <p class="skills-intro">A layered view of my backend-first engineering stack—from core server runtimes and databases to integrations, frontend, and AI-assisted tooling.</p>
+      </div>
 
-        <article class="skill-group" aria-labelledby="skills-databases">
-          <div class="skill-group-heading">
-            <h3 id="skills-databases"><i class="fa-solid fa-database" aria-hidden="true"></i> Databases &amp; ORM</h3>
-            <span class="skill-group-label">Data layer</span>
-          </div>
-          <div class="tech-grid">
-            <div class="tech-tile" tabindex="0" role="img" aria-label="MongoDB">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">MongoDB</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="PostgreSQL">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">PostgreSQL</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="MySQL">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">MySQL</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Redis">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Redis</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Mongoose">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongoose/mongoose-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Mongoose</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Sequelize">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sequelize/sequelize-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Sequelize</span>
-            </div>
-          </div>
-        </article>
+      <!-- Layer Legend / Filter Bar -->
+      <div class="diamond-legend" role="group" aria-label="Technology layers">
+        <button type="button" class="legend-chip legend-chip--l1" data-layer="1">
+          <span class="legend-dot" aria-hidden="true"></span>Backend
+        </button>
+        <button type="button" class="legend-chip legend-chip--l2" data-layer="2">
+          <span class="legend-dot" aria-hidden="true"></span>Databases &amp; ORM
+        </button>
+        <button type="button" class="legend-chip legend-chip--l3" data-layer="3">
+          <span class="legend-dot" aria-hidden="true"></span>Auth &amp; Integrations
+        </button>
+        <button type="button" class="legend-chip legend-chip--l4" data-layer="4">
+          <span class="legend-dot" aria-hidden="true"></span>Frontend
+        </button>
+        <button type="button" class="legend-chip legend-chip--l5" data-layer="5">
+          <span class="legend-dot" aria-hidden="true"></span>Tools &amp; AI
+        </button>
+      </div>
 
-        <article class="skill-group" aria-labelledby="skills-integrations">
-          <div class="skill-group-heading">
-            <h3 id="skills-integrations"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Authentication &amp; Integrations</h3>
-            <span class="skill-group-label">Backend essentials</span>
-          </div>
-          <div class="tech-grid">
-            <div class="tech-tile" tabindex="0" role="img" aria-label="JWT Authentication">
-              <i class="fa-solid fa-key" aria-hidden="true"></i>
-              <span class="tech-tooltip" aria-hidden="true">JWT Authentication</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Role-Based Access Control">
-              <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-              <span class="tech-tooltip" aria-hidden="true">Role-Based Access Control</span>
-            </div>
-            <div class="tech-tile tech-tile--razorpay" tabindex="0" role="img" aria-label="Razorpay Integration">
-              <span class="tech-lettermark" aria-hidden="true">R</span>
-              <span class="tech-tooltip" aria-hidden="true">Razorpay Integration</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Cloudinary">
-              <img src="https://cdn.simpleicons.org/cloudinary" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Cloudinary</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Third-Party API Integration">
-              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
-              <span class="tech-tooltip" aria-hidden="true">Third-Party API Integration</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Webhooks">
-              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-              <span class="tech-tooltip" aria-hidden="true">Webhooks</span>
-            </div>
-          </div>
-        </article>
+      <!-- Desktop & Tablet Interactive Diamond Map -->
+      <div class="diamond-map-wrapper" id="diamond-map">
+        <div class="diamond-stage" role="region" aria-label="Interactive Diamond Technology Map">
+          <!-- SVG Nested Diamonds & Connecting Lines -->
+          <svg class="diamond-svg" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#E3F0A3" stop-opacity="0.55" />
+                <stop offset="65%" stop-color="#AFC67A" stop-opacity="0.15" />
+                <stop offset="100%" stop-color="#F7F5EF" stop-opacity="0" />
+              </radialGradient>
+            </defs>
 
-        <article class="skill-group" aria-labelledby="skills-tools">
-          <div class="skill-group-heading">
-            <h3 id="skills-tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Development Tools</h3>
-            <span class="skill-group-label">Daily workflow</span>
-          </div>
-          <div class="tech-grid">
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Git">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Git</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="GitHub">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">GitHub</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Postman">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Postman</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="VS Code">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">VS Code</span>
-            </div>
-          </div>
-        </article>
+            <!-- Subtle Core Glow -->
+            <circle cx="500" cy="500" r="145" fill="url(#coreGlow)" class="diamond-core-glow" />
 
-        <article class="skill-group skill-group--ai" aria-labelledby="skills-ai">
-          <div class="skill-group-heading">
-            <h3 id="skills-ai"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI Tools &amp; AI-Assisted Development</h3>
-            <span class="skill-group-label">AI-assisted workflow</span>
-          </div>
-          <div class="tech-grid">
-            <div class="tech-tile tech-tile--ai" tabindex="0" role="img" aria-label="OpenAI Codex, AI coding agent">
-              <img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Codex — AI coding agent</span>
-            </div>
-            <div class="tech-tile tech-tile--ai tech-tile--antigravity" tabindex="0" role="img" aria-label="Google Antigravity, AI-powered development environment">
-              <svg class="antigravity-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <circle cx="24" cy="24" r="5" fill="currentColor"></circle>
-                <ellipse cx="24" cy="24" rx="18" ry="8" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-35 24 24)"></ellipse>
-                <ellipse cx="24" cy="24" rx="18" ry="8" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(35 24 24)"></ellipse>
-                <circle cx="39" cy="13" r="2.5" fill="#E9A77E"></circle>
-                <circle cx="9" cy="34" r="2.5" fill="#AFC67A"></circle>
-              </svg>
-              <span class="tech-tooltip" aria-hidden="true">Antigravity — AI-powered development environment</span>
-            </div>
-            <div class="tech-tile tech-tile--ai" tabindex="0" role="img" aria-label="GitHub Copilot, AI coding assistant">
-              <img src="https://cdn.simpleicons.org/githubcopilot/171717" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">GitHub Copilot — AI coding assistant</span>
-            </div>
-          </div>
-        </article>
+            <!-- Connecting Axes -->
+            <g class="diamond-axes" stroke="#D8D5CC" stroke-width="1" stroke-dasharray="4 6">
+              <line x1="500" y1="35" x2="500" y2="965" />
+              <line x1="35" y1="500" x2="965" y2="500" />
+              <line x1="170" y1="170" x2="830" y2="830" />
+              <line x1="830" y1="170" x2="170" y2="830" />
+            </g>
 
-        <article class="skill-group" aria-labelledby="skills-additional">
-          <div class="skill-group-heading">
-            <h3 id="skills-additional"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Additional Technologies</h3>
-            <span class="skill-group-label">Broader toolkit</span>
+            <!-- Layer 5: Developer Tools & AI (Outermost Diamond) -->
+            <polygon class="diamond-ring diamond-ring--5" data-ring="5"
+              points="500,30 970,500 500,970 30,500" />
+
+            <!-- Layer 4: Frontend Development -->
+            <polygon class="diamond-ring diamond-ring--4" data-ring="4"
+              points="500,100 900,500 500,900 100,500" />
+
+            <!-- Layer 3: Authentication & Integrations -->
+            <polygon class="diamond-ring diamond-ring--3" data-ring="3"
+              points="500,175 825,500 500,825 175,500" />
+
+            <!-- Layer 2: Databases & Data Management -->
+            <polygon class="diamond-ring diamond-ring--2" data-ring="2"
+              points="500,250 750,500 500,750 250,500" />
+
+            <!-- Layer 1: Backend Development (Innermost Ring) -->
+            <polygon class="diamond-ring diamond-ring--1" data-ring="1"
+              points="500,325 675,500 500,675 325,500" />
+          </svg>
+
+          <!-- Central Hub -->
+          <div class="diamond-core" aria-label="Core Role: Backend Engineer">
+            <div class="diamond-core-inner">
+              <strong class="diamond-core-title">BACKEND<br>ENGINEER</strong>
+            </div>
           </div>
-          <div class="tech-grid">
-            <div class="tech-tile" tabindex="0" role="img" aria-label="React.js">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">React.js</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="Next.js">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">Next.js</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="HTML5">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">HTML5</span>
-            </div>
-            <div class="tech-tile" tabindex="0" role="img" aria-label="CSS3">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
-              <span class="tech-tooltip" aria-hidden="true">CSS3</span>
-            </div>
-          </div>
-        </article>
+
+          <!-- LAYER 1: Backend Development (7 nodes) -->
+          <button type="button" class="tech-node tech-node--l1" data-layer="1" style="--x: 50%; --y: 37.5%;"
+            data-tech="Node.js" data-category="Layer 1 · Backend Development"
+            data-desc="Event-driven JavaScript runtime for building scalable, high-concurrency server applications and APIs.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Node.js</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l1" data-layer="1" style="--x: 57.5%; --y: 43%;"
+            data-tech="Express.js" data-category="Layer 1 · Backend Development"
+            data-desc="Minimalist web framework for Node.js used to structure RESTful routes, middleware, and error handling.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Express.js</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l1" data-layer="1" style="--x: 62.5%; --y: 50%;"
+            data-tech="JavaScript" data-category="Layer 1 · Backend Development"
+            data-desc="Core language powering asynchronous server logic, modern ES6+ patterns, and full-stack workflows.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>JavaScript</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l1" data-layer="1" style="--x: 57.5%; --y: 57%;"
+            data-tech="TypeScript" data-category="Layer 1 · Backend Development"
+            data-desc="Statically typed JavaScript for safer backend architectures, strict API contracts, and maintainability.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>TypeScript</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l1" data-layer="1" style="--x: 50%; --y: 62.5%;"
+            data-tech="REST APIs" data-category="Layer 1 · Backend Development"
+            data-desc="Resource-oriented HTTP APIs with clean status codes, validation, pagination, and predictable JSON contracts.">
+            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+            <span>REST APIs</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l1" data-layer="1" style="--x: 42.5%; --y: 57%;"
+            data-tech="Socket.IO" data-category="Layer 1 · Backend Development"
+            data-desc="Real-time bidirectional event-based communication for live notifications, chat, and collaborative features.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Socket.IO</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l1" data-layer="1" style="--x: 37.5%; --y: 50%;"
+            data-tech="WebSockets" data-category="Layer 1 · Backend Development"
+            data-desc="Low-latency, full-duplex communication protocol for persistent client-server data streaming.">
+            <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
+            <span>WebSockets</span>
+          </button>
+
+          <!-- LAYER 2: Databases & Data Management (6 nodes) -->
+          <button type="button" class="tech-node tech-node--l2" data-layer="2" style="--x: 50%; --y: 29%;"
+            data-tech="MongoDB" data-category="Layer 2 · Databases & Data Management"
+            data-desc="Document-oriented NoSQL database for flexible schemas, aggregation pipelines, and rapid iteration.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>MongoDB</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l2" data-layer="2" style="--x: 65%; --y: 39%;"
+            data-tech="PostgreSQL" data-category="Layer 2 · Databases & Data Management"
+            data-desc="Advanced open-source relational database for ACID transactions, complex joins, and data integrity.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>PostgreSQL</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l2" data-layer="2" style="--x: 71%; --y: 50%;"
+            data-tech="MySQL" data-category="Layer 2 · Databases & Data Management"
+            data-desc="Reliable relational database management system for structured data modeling and indexed queries.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>MySQL</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l2" data-layer="2" style="--x: 62%; --y: 63%;"
+            data-tech="Redis" data-category="Layer 2 · Databases & Data Management"
+            data-desc="In-memory key-value store used for high-speed caching, session storage, and rate limiting.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Redis</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l2" data-layer="2" style="--x: 38%; --y: 63%;"
+            data-tech="Mongoose" data-category="Layer 2 · Databases & Data Management"
+            data-desc="Elegant MongoDB object modeling (ODM) for schema validation, middleware hooks, and query building.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongoose/mongoose-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Mongoose</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l2" data-layer="2" style="--x: 29%; --y: 50%;"
+            data-tech="Sequelize" data-category="Layer 2 · Databases & Data Management"
+            data-desc="Promise-based Node.js ORM for PostgreSQL and MySQL with migrations, associations, and transactions.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sequelize/sequelize-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Sequelize</span>
+          </button>
+
+          <!-- LAYER 3: Authentication & Integrations (6 nodes) -->
+          <button type="button" class="tech-node tech-node--l3" data-layer="3" style="--x: 50%; --y: 20.5%;"
+            data-tech="JWT Authentication" data-category="Layer 3 · Authentication & Integrations"
+            data-desc="Stateless token-based authentication with access/refresh token flows and secure verification.">
+            <i class="fa-solid fa-key" aria-hidden="true"></i>
+            <span>JWT Auth</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l3" data-layer="3" style="--x: 72%; --y: 34%;"
+            data-tech="Role-Based Access Control" data-category="Layer 3 · Authentication & Integrations"
+            data-desc="Granular permission middleware enforcing role hierarchies and protected API endpoints.">
+            <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+            <span>RBAC</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l3" data-layer="3" style="--x: 79.5%; --y: 50%;"
+            data-tech="Razorpay" data-category="Layer 3 · Authentication & Integrations"
+            data-desc="Payment gateway integration with order creation, signature verification, and refund workflows.">
+            <span class="tech-lettermark" aria-hidden="true">R</span>
+            <span>Razorpay</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l3" data-layer="3" style="--x: 68%; --y: 70%;"
+            data-tech="Cloudinary" data-category="Layer 3 · Authentication & Integrations"
+            data-desc="Cloud media management for optimized image/video uploads, transformations, and CDN delivery.">
+            <img src="https://cdn.simpleicons.org/cloudinary" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Cloudinary</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l3" data-layer="3" style="--x: 32%; --y: 70%;"
+            data-tech="Third-Party API Integration" data-category="Layer 3 · Authentication & Integrations"
+            data-desc="Connecting external REST/SDK services with resilient error handling, retries, and data mapping.">
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+            <span>3rd-Party APIs</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l3" data-layer="3" style="--x: 20.5%; --y: 50%;"
+            data-tech="Webhooks" data-category="Layer 3 · Authentication & Integrations"
+            data-desc="Event-driven HTTP callbacks with cryptographic signature validation for asynchronous workflows.">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            <span>Webhooks</span>
+          </button>
+
+          <!-- LAYER 4: Frontend Development (4 nodes) -->
+          <button type="button" class="tech-node tech-node--l4" data-layer="4" style="--x: 50%; --y: 12%;"
+            data-tech="React.js" data-category="Layer 4 · Frontend Development"
+            data-desc="Component-based UI library for building interactive single-page applications and dashboards.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>React.js</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l4" data-layer="4" style="--x: 88%; --y: 50%;"
+            data-tech="Next.js" data-category="Layer 4 · Frontend Development"
+            data-desc="Full-stack React framework with server-side rendering, routing, and API route capabilities.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Next.js</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l4" data-layer="4" style="--x: 50%; --y: 88%;"
+            data-tech="HTML5" data-category="Layer 4 · Frontend Development"
+            data-desc="Semantic markup, accessible document structure, and modern web standards.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>HTML5</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l4" data-layer="4" style="--x: 12%; --y: 50%;"
+            data-tech="CSS3" data-category="Layer 4 · Frontend Development"
+            data-desc="Responsive layouts with Flexbox, CSS Grid, custom properties, and accessible motion.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>CSS3</span>
+          </button>
+
+          <!-- LAYER 5: Developer Tools & AI (7 nodes) -->
+          <button type="button" class="tech-node tech-node--l5" data-layer="5" style="--x: 50%; --y: 3.5%;"
+            data-tech="Git" data-category="Layer 5 · Developer Tools & AI"
+            data-desc="Distributed version control for branching, clean commit history, and collaborative workflows.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Git</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l5" data-layer="5" style="--x: 78%; --y: 25%;"
+            data-tech="GitHub" data-category="Layer 5 · Developer Tools & AI"
+            data-desc="Code hosting, pull requests, issue tracking, and CI/CD repository management.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>GitHub</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l5" data-layer="5" style="--x: 96.5%; --y: 50%;"
+            data-tech="Postman" data-category="Layer 5 · Developer Tools & AI"
+            data-desc="API testing, environment management, and automated endpoint collection workflows.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>Postman</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l5" data-layer="5" style="--x: 78%; --y: 75%;"
+            data-tech="VS Code" data-category="Layer 5 · Developer Tools & AI"
+            data-desc="Primary code editor configured with debugging, linting, and productivity extensions.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>VS Code</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l5" data-layer="5" style="--x: 50%; --y: 96.5%;"
+            data-tech="OpenAI Codex" data-category="Layer 5 · Developer Tools & AI"
+            data-desc="AI coding agent used to accelerate boilerplate generation, refactoring, and test coverage.">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>OpenAI Codex</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l5" data-layer="5" style="--x: 22%; --y: 75%;"
+            data-tech="GitHub Copilot" data-category="Layer 5 · Developer Tools & AI"
+            data-desc="AI pair-programming assistant for contextual code completion and faster problem solving.">
+            <img src="https://cdn.simpleicons.org/githubcopilot/171717" alt="" width="20" height="20" loading="lazy" decoding="async">
+            <span>GitHub Copilot</span>
+          </button>
+
+          <button type="button" class="tech-node tech-node--l5" data-layer="5" style="--x: 3.5%; --y: 50%;"
+            data-tech="Google Antigravity" data-category="Layer 5 · Developer Tools & AI"
+            data-desc="AI-powered development environment for agentic engineering, architecture, and rapid iteration.">
+            <svg class="antigravity-mark" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false">
+              <circle cx="24" cy="24" r="5" fill="currentColor"></circle>
+              <ellipse cx="24" cy="24" rx="18" ry="8" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-35 24 24)"></ellipse>
+              <ellipse cx="24" cy="24" rx="18" ry="8" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(35 24 24)"></ellipse>
+              <circle cx="39" cy="13" r="2.5" fill="#E9A77E"></circle>
+              <circle cx="9" cy="34" r="2.5" fill="#AFC67A"></circle>
+            </svg>
+            <span>Antigravity</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1514,6 +1630,190 @@
 
     // Run tracking
     trackVisit();
+  </script>
+
+  <!-- Interactive Diamond Tech Map Script -->
+  <script>
+    (function () {
+      const stage = document.querySelector('#Skills .diamond-stage');
+      if (!stage) return;
+
+      const nodes = Array.from(stage.querySelectorAll('.tech-node'));
+      const rings = Array.from(stage.querySelectorAll('.diamond-ring'));
+      const legendChips = Array.from(document.querySelectorAll('#Skills .legend-chip'));
+
+      let pinnedNode = null;
+      let activeLayerFilter = null;
+
+      // Diamond orbit setup: every node follows the exact SVG diamond
+      // assigned to its layer. The CSS animation moves offset-distance from
+      // 0% to 100%, so nodes never drift away from their diamond path.
+      const ringRadii = { '1': 175, '2': 250, '3': 325, '4': 400, '5': 470 };
+      const ringDurations = { '1': 38, '2': 42, '3': 46, '4': 50, '5': 54 };
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function updateOrbitPaths() {
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+        if (!width || !height) return;
+
+        // The desktop map uses a square 1000 × 1000 SVG coordinate system.
+        // Scale the diamond paths to the rendered stage dimensions.
+        if (window.innerWidth <= 720) {
+          nodes.forEach(node => {
+            node.style.removeProperty('--orbit-path');
+            node.style.removeProperty('--orbit-duration');
+            node.style.removeProperty('--orbit-delay');
+            node.style.removeProperty('--orbit-distance');
+          });
+          return;
+        }
+
+        const scaleX = width / 1000;
+        const scaleY = height / 1000;
+        const cx = width / 2;
+        const cy = height / 2;
+
+        Object.entries(ringRadii).forEach(([layer, radius]) => {
+          const rx = radius * scaleX;
+          const ry = radius * scaleY;
+          const pathData =
+            `M ${cx} ${cy - ry} ` +
+            `L ${cx + rx} ${cy} ` +
+            `L ${cx} ${cy + ry} ` +
+            `L ${cx - rx} ${cy} Z`;
+
+          const layerNodes = nodes.filter(node => node.dataset.layer === layer);
+          const duration = ringDurations[layer];
+
+          layerNodes.forEach((node, index) => {
+            node.style.setProperty('--orbit-path', `path("${pathData}")`);
+            node.style.setProperty('--orbit-duration', `${duration}s`);
+            // Spread icons evenly around the complete diamond perimeter.
+            node.style.setProperty('--orbit-delay',
+              `${-((index / layerNodes.length) * duration).toFixed(3)}s`);
+            node.style.setProperty('--orbit-distance',
+              `${(index / layerNodes.length) * 100}%`);
+          });
+        });
+      }
+
+      updateOrbitPaths();
+      if (typeof ResizeObserver !== 'undefined') {
+        const orbitResizeObserver = new ResizeObserver(updateOrbitPaths);
+        orbitResizeObserver.observe(stage);
+      } else {
+        window.addEventListener('resize', updateOrbitPaths, { passive: true });
+      }
+
+      // Recalculate if the user changes the operating-system motion setting.
+      if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener('change', updateOrbitPaths);
+      }
+
+      function highlightLayer(layer) {
+        if (!layer) {
+          stage.classList.remove('has-highlight');
+          rings.forEach(r => r.classList.remove('is-highlighted'));
+          nodes.forEach(n => n.classList.remove('is-highlighted'));
+          return;
+        }
+        stage.classList.add('has-highlight');
+        rings.forEach(r => r.classList.toggle('is-highlighted', r.dataset.ring === layer));
+        nodes.forEach(n => n.classList.toggle('is-highlighted', n.dataset.layer === layer));
+      }
+
+      function clearSelection() {
+        if (pinnedNode) {
+          pinnedNode.classList.remove('is-selected');
+          pinnedNode.setAttribute('aria-pressed', 'false');
+          pinnedNode = null;
+        }
+        activeLayerFilter = null;
+        legendChips.forEach(c => c.classList.remove('is-active'));
+        highlightLayer(null);
+      }
+
+      nodes.forEach(node => {
+        node.setAttribute('aria-pressed', 'false');
+
+        node.addEventListener('mouseenter', () => {
+          highlightLayer(node.dataset.layer);
+          if (!pinnedNode) {
+          }
+        });
+
+        node.addEventListener('mouseleave', () => {
+          if (activeLayerFilter) {
+            highlightLayer(activeLayerFilter);
+          } else if (pinnedNode) {
+            highlightLayer(pinnedNode.dataset.layer);
+          } else {
+            highlightLayer(null);
+          }
+        });
+
+        node.addEventListener('focus', () => {
+          highlightLayer(node.dataset.layer);
+          if (!pinnedNode) {
+          }
+        });
+
+        node.addEventListener('blur', () => {
+          if (!pinnedNode && !activeLayerFilter) {
+            highlightLayer(null);
+          }
+        });
+
+        node.addEventListener('click', () => {
+          if (pinnedNode === node) {
+            clearSelection();
+            return;
+          }
+          if (pinnedNode) {
+            pinnedNode.classList.remove('is-selected');
+            pinnedNode.setAttribute('aria-pressed', 'false');
+          }
+          pinnedNode = node;
+          node.classList.add('is-selected');
+          node.setAttribute('aria-pressed', 'true');
+          activeLayerFilter = null;
+          legendChips.forEach(c => c.classList.remove('is-active'));
+          highlightLayer(node.dataset.layer);
+        });
+      });
+
+      legendChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const layer = chip.dataset.layer;
+          if (activeLayerFilter === layer) {
+            clearSelection();
+            return;
+          }
+          if (pinnedNode) {
+            pinnedNode.classList.remove('is-selected');
+            pinnedNode.setAttribute('aria-pressed', 'false');
+            pinnedNode = null;
+          }
+          activeLayerFilter = layer;
+          legendChips.forEach(c => c.classList.toggle('is-active', c === chip));
+          highlightLayer(layer);
+          updateInspector(
+            `Layer ${layer}`,
+            chip.textContent.trim(),
+            `Highlighting all technologies in ${chip.textContent.trim()}. Click any node for details.`,
+            true
+          );
+        });
+      });
+
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && (pinnedNode || activeLayerFilter)) {
+          clearSelection();
+        }
+      });
+    })();
   </script>
 
 </body>

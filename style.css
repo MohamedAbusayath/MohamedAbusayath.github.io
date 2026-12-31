@@ -1571,393 +1571,470 @@ h2 {
   box-shadow: 0 4px 14px rgba(23, 23, 23, 0.16);
 }
 
-/* ==== SKILLS ==== */
+/* ==== SKILLS: INTERACTIVE DIAMOND TECH MAP ==== */
 #Skills {
   position: relative;
+  padding: clamp(56px, 7vw, 88px) clamp(16px, 4vw, 40px);
   background:
-    radial-gradient(ellipse at 4% 5%, rgba(227, 240, 163, 0.28), transparent 34%),
-    radial-gradient(ellipse at 98% 4%, rgba(220, 213, 250, 0.32), transparent 36%),
-    radial-gradient(ellipse at 88% 100%, rgba(233, 197, 170, 0.20), transparent 32%),
+    radial-gradient(ellipse at 8% 10%, rgba(227, 240, 163, 0.25), transparent 38%),
+    radial-gradient(ellipse at 92% 12%, rgba(220, 213, 250, 0.28), transparent 40%),
+    radial-gradient(ellipse at 50% 95%, rgba(233, 197, 170, 0.18), transparent 42%),
     var(--color-surface);
+  overflow-x: clip;
 }
 
-#Skills .skills-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 20px;
+#Skills .skills-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+#Skills .skills-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
 }
 
 #Skills .skills-intro {
-  max-width: 640px;
-  margin: 0 auto;
+  max-width: 600px;
+  margin: 10px auto 0;
   color: var(--color-text-muted);
-  text-align: center;
   font-size: 0.96rem;
+  line-height: 1.6;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 18px;
-  margin-top: 30px;
+#Skills .diamond-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 28px;
+  max-width: 780px;
 }
 
-#Skills .skill-group {
+#Skills .legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-pure);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#Skills .legend-chip:hover,
+#Skills .legend-chip:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--color-shadow-md);
+  outline: none;
+}
+
+#Skills .legend-chip.is-active {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-surface-pure);
+}
+
+#Skills .legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+#Skills .legend-chip--l1 .legend-dot { background: #8FA85B; }
+#Skills .legend-chip--l2 .legend-dot { background: #8C7AE6; }
+#Skills .legend-chip--l3 .legend-dot { background: #D48C5E; }
+#Skills .legend-chip--l4 .legend-dot { background: #D67A90; }
+#Skills .legend-chip--l5 .legend-dot { background: #5C5952; }
+
+#Skills .diamond-map-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+#Skills .diamond-stage {
   position: relative;
-  isolation: isolate;
-  min-width: 0;
-  padding: 20px;
-  border: 1px solid rgba(216, 213, 204, 0.8);
-  border-radius: 20px;
-  background: rgba(255, 253, 248, 0.82);
-  box-shadow: 0 8px 22px rgba(23, 23, 23, 0.045);
-  transition: opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  width: min(100%, 820px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
 }
 
-#Skills .skill-group > * {
-  position: relative;
-  z-index: 1;
-}
-
-#Skills .skill-group:hover {
-  transform: translateY(-2px);
-  border-color: rgba(23, 23, 23, 0.2);
-  box-shadow: 0 12px 28px rgba(23, 23, 23, 0.075);
-}
-
-#Skills .skill-group--primary {
-  border-color: rgba(175, 198, 122, 0.72);
-  background:
-    linear-gradient(145deg, rgba(227, 240, 163, 0.24), rgba(255, 253, 248, 0.9) 54%),
-    var(--color-surface);
-}
-
-#Skills .skill-group--primary {
-  grid-column: 1 / -1;
-  padding: clamp(22px, 3.2vw, 34px);
-}
-
-#Skills .skill-group--primary::before,
-#Skills .skill-group--primary::after {
+#Skills .diamond-svg {
   position: absolute;
-  z-index: 0;
-  display: block;
-  border-radius: 48% 52% 62% 38% / 50% 42% 58% 50%;
-  content: "";
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-#Skills .skill-group--primary::before {
-  top: -72px;
-  right: 7%;
-  width: 220px;
-  aspect-ratio: 1;
-  background: radial-gradient(circle at 38% 38%, rgba(220, 213, 250, 0.52), rgba(227, 240, 163, 0.2) 58%, transparent 72%);
-  filter: blur(7px);
-  animation: skills-blob-drift 13s ease-in-out infinite;
+#Skills .diamond-core-glow {
+  animation: diamond-pulse 5s ease-in-out infinite;
+  transform-origin: 500px 500px;
 }
 
-#Skills .skill-group--primary::after {
-  right: 24%;
-  bottom: -82px;
-  width: 175px;
-  aspect-ratio: 1;
-  background: radial-gradient(circle at 46% 46%, rgba(233, 197, 170, 0.3), transparent 70%);
-  filter: blur(8px);
-  animation: skills-blob-drift 16s ease-in-out -5s infinite reverse;
+@keyframes diamond-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
 }
 
-#Skills .skill-group--ai {
-  border-color: rgba(174, 159, 220, 0.58);
-  background:
-    linear-gradient(145deg, rgba(220, 213, 250, 0.27), rgba(255, 253, 248, 0.9) 62%),
-    var(--color-surface);
+#Skills .diamond-ring {
+  fill: none;
+  stroke-width: 1.5;
+  transition: stroke-width 0.25s ease, stroke-opacity 0.25s ease;
+  stroke-opacity: 0.65;
 }
 
-#Skills .skill-group-heading {
+#Skills .diamond-ring--1 { stroke: #8FA85B; fill: rgba(227, 240, 163, 0.12); }
+#Skills .diamond-ring--2 { stroke: #8C7AE6; fill: rgba(220, 213, 250, 0.08); }
+#Skills .diamond-ring--3 { stroke: #D48C5E; fill: rgba(233, 197, 170, 0.06); }
+#Skills .diamond-ring--4 { stroke: #D67A90; fill: rgba(244, 185, 197, 0.05); }
+#Skills .diamond-ring--5 { stroke: #8A8780; stroke-dasharray: 6 5; }
+
+#Skills .diamond-stage.has-highlight .diamond-ring {
+  stroke-opacity: 0.25;
+}
+
+#Skills .diamond-stage.has-highlight .diamond-ring.is-highlighted {
+  stroke-opacity: 1;
+  stroke-width: 2.8;
+}
+
+#Skills .diamond-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: clamp(92px, 13vw, 124px);
+  height: clamp(92px, 13vw, 124px);
+  background: var(--color-surface-pure);
+  border: 2px solid var(--color-text);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(23, 23, 23, 0.1), 0 0 0 6px rgba(227, 240, 163, 0.45);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 18px;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
 }
 
-#Skills .skill-group h3 {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  color: var(--color-text);
-  font-size: 0.98rem;
+#Skills .diamond-core-inner {
+  transform: rotate(-45deg);
+  text-align: center;
+  line-height: 1.15;
+}
+
+#Skills .diamond-core-kicker {
+  display: block;
+  font-size: clamp(0.55rem, 0.8vw, 0.65rem);
   font-weight: 700;
-  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  margin-bottom: 3px;
 }
 
-#Skills .skill-group h3 i {
-  flex: 0 0 auto;
-  margin-top: 3px;
-  color: #777052;
-  font-size: 0.9rem;
+#Skills .diamond-core-title {
+  font-family: var(--font-serif);
+  font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 0.03em;
 }
 
-#Skills .skill-group--primary h3 i {
-  color: #647d2b;
-}
-
-#Skills .skill-group-label {
+#Skills .tech-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* Motion path is generated from the exact diamond geometry in JavaScript. */
+  offset-path: var(--orbit-path);
+  offset-position: 0 0;
+  offset-anchor: center;
+  offset-rotate: 0deg;
+  offset-distance: var(--orbit-distance, 0%);
+  transform: none;
   display: inline-flex;
   align-items: center;
-  min-height: 25px;
-  padding: 3px 10px;
-  border: 1px solid rgba(216, 213, 204, 0.72);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--color-text-muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--color-surface-pure);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 3px 10px var(--color-shadow);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  z-index: 3;
+  animation: diamond-travel var(--orbit-duration, 48s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  will-change: offset-distance;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease,
+    background-color 0.35s ease, opacity 0.35s ease;
+}
+
+@keyframes diamond-travel {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
+#Skills .tech-node > span:not(.tech-lettermark) {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px) scale(0.96);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--color-text);
+  color: var(--color-surface-pure);
+  font-size: 0.74rem;
+  font-weight: 600;
   line-height: 1.2;
-  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(23, 23, 23, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.35s ease-in-out, transform 0.35s ease-in-out, visibility 0.35s ease-in-out;
 }
 
-#Skills .skill-group--primary .skill-group-label {
-  border-color: rgba(175, 198, 122, 0.65);
-  background: rgba(227, 240, 163, 0.55);
-  color: #455622;
+#Skills .tech-node:hover > span:not(.tech-lettermark),
+#Skills .tech-node:focus-visible > span:not(.tech-lettermark),
+#Skills .tech-node.is-selected > span:not(.tech-lettermark) {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
 }
 
-#Skills .skill-group--ai .skill-group-label {
-  border-color: rgba(174, 159, 220, 0.5);
-  background: rgba(220, 213, 250, 0.5);
-}
-
-#Skills .tech-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
-  gap: 12px;
-}
-
-#Skills .skill-group--primary .tech-grid {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 22px);
-}
-
-#Skills .tech-tile {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  min-height: 76px;
-  aspect-ratio: 1;
-  border: 1px solid rgba(216, 213, 204, 0.76);
-  border-radius: 22px 18px 24px 17px;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(247, 245, 239, 0.84));
-  box-shadow: 0 3px 10px rgba(23, 23, 23, 0.045);
-  color: #4b5262;
-  cursor: help;
-  outline: none;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-#Skills .skill-group--primary .tech-tile {
-  min-height: 88px;
-  border-radius: 26px 20px 29px 19px;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(247, 245, 239, 0.86));
-}
-
-#Skills .tech-tile img {
-  display: block;
-  width: min(42px, 72%);
-  height: min(42px, 72%);
+#Skills .tech-node img,
+#Skills .tech-node svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
   object-fit: contain;
 }
 
-#Skills .tech-tile > i {
-  font-size: 1.45rem;
-}
-
-#Skills .tech-tile--razorpay {
-  color: #2b65f8;
-}
-
-#Skills .tech-tile--ai {
-  color: #5b4b92;
-  border-color: rgba(174, 159, 220, 0.48);
-  background: linear-gradient(145deg, #fff, rgba(245, 241, 255, 0.9));
-}
-
-#Skills .tech-tile--ai img,
-#Skills .antigravity-mark {
-  width: min(42px, 72%);
-  height: min(42px, 72%);
-  object-fit: contain;
-}
-
-#Skills .tech-tile--antigravity {
-  color: #675596;
+#Skills .tech-node > i {
+  font-size: 1rem;
+  flex-shrink: 0;
 }
 
 #Skills .tech-lettermark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 2px solid currentColor;
-  border-radius: 10px 10px 10px 2px;
-  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #171717;
+  color: #FFFDF8;
+  font-size: 0.75rem;
   font-weight: 800;
-  line-height: 1;
+  flex-shrink: 0;
 }
 
-#Skills .tech-tile:hover,
-#Skills .tech-tile:focus {
-  z-index: 2;
-  transform: translateY(-4px) scale(1.035);
-  border-color: rgba(23, 23, 23, 0.28);
-  background: #fff;
-  box-shadow: 0 10px 22px rgba(23, 23, 23, 0.12);
+#Skills .tech-node--l1 { border-color: rgba(143, 168, 91, 0.55); }
+#Skills .tech-node--l2 { border-color: rgba(140, 122, 230, 0.5); }
+#Skills .tech-node--l3 { border-color: rgba(212, 140, 94, 0.55); }
+#Skills .tech-node--l4 { border-color: rgba(214, 122, 144, 0.55); }
+#Skills .tech-node--l5 { border-color: rgba(92, 89, 82, 0.45); }
+
+#Skills .tech-node:hover,
+#Skills .tech-node:focus-visible,
+#Skills .tech-node.is-selected {
+  scale: 1.14;
+  box-shadow: 0 8px 22px var(--color-shadow-md), 0 0 0 4px rgba(227, 240, 163, 0.45);
+  border-color: var(--color-text);
+  z-index: 8;
+  outline: none;
 }
 
-#Skills .tech-tile:focus-visible {
-  outline: 3px solid var(--color-text);
-  outline-offset: 3px;
+#Skills .tech-node.is-selected {
+  background: var(--color-text);
+  color: var(--color-surface-pure);
 }
 
-#Skills .tech-tooltip {
-  position: absolute;
-  z-index: 4;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  width: max-content;
-  max-width: min(240px, calc(100vw - 48px));
-  padding: 7px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 9px;
-  background: #24231f;
-  box-shadow: 0 5px 16px rgba(23, 23, 23, 0.18);
-  color: #fffdf8;
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: center;
-  white-space: normal;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 5px);
-  transition: opacity 0.18s ease, transform 0.18s ease;
-  visibility: hidden;
+#Skills .tech-node.is-selected .tech-lettermark {
+  background: var(--color-lime);
+  color: var(--color-text);
 }
 
-#Skills .tech-tile:first-child .tech-tooltip {
-  left: 0;
-  transform: translateY(5px);
-  text-align: left;
+#Skills .diamond-stage.has-highlight .tech-node:not(.is-highlighted):not(.is-selected) {
+  opacity: 0.42;
 }
 
-#Skills .tech-tile:last-child .tech-tooltip {
-  right: 0;
-  left: auto;
-  transform: translateY(5px);
-  text-align: right;
-}
-
-#Skills .tech-tile:hover .tech-tooltip,
-#Skills .tech-tile:focus .tech-tooltip {
+#Skills .tech-node.is-highlighted {
   opacity: 1;
-  transform: translate(-50%, 0);
-  visibility: visible;
 }
 
-#Skills .tech-tile:first-child:hover .tech-tooltip,
-#Skills .tech-tile:first-child:focus .tech-tooltip,
-#Skills .tech-tile:last-child:hover .tech-tooltip,
-#Skills .tech-tile:last-child:focus .tech-tooltip {
-  transform: translateY(0);
+/* Slow & Smooth Diamond Animations */
+@keyframes node-float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50% { transform: translate(-50%, -50%) translateY(-4px); }
 }
 
-@keyframes skills-blob-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(-9px, 10px, 0) rotate(8deg); }
+@keyframes ring-breathe {
+  0%, 100% { stroke-opacity: 0.5; }
+  50% { stroke-opacity: 0.85; }
 }
 
-@keyframes skills-tile-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+@keyframes axes-glow {
+  0%, 100% { stroke-opacity: 0.45; }
+  50% { stroke-opacity: 0.85; }
 }
 
-#Skills .skill-group--primary .tech-tile:nth-child(2n) {
-  animation: skills-tile-float 5.5s ease-in-out infinite;
+@keyframes core-breathe {
+  0%, 100% { box-shadow: 0 10px 28px rgba(23, 23, 23, 0.1), 0 0 0 6px rgba(227, 240, 163, 0.35); }
+  50% { box-shadow: 0 14px 36px rgba(23, 23, 23, 0.14), 0 0 0 12px rgba(227, 240, 163, 0.65); }
 }
 
-#Skills .skill-group--primary .tech-tile:nth-child(3n) {
-  animation-delay: -2.4s;
+#Skills .diamond-core {
+  animation: core-breathe 12s ease-in-out infinite;
 }
 
-#Skills .skill-group--primary .tech-tile:hover,
-#Skills .skill-group--primary .tech-tile:focus {
+#Skills .diamond-axes line {
+  animation: axes-glow 11s ease-in-out infinite;
+}
+
+#Skills .diamond-ring--1 { animation: ring-breathe 10s ease-in-out infinite; }
+#Skills .diamond-ring--2 { animation: ring-breathe 12s ease-in-out -2s infinite; }
+#Skills .diamond-ring--3 { animation: ring-breathe 13s ease-in-out -4s infinite; }
+#Skills .diamond-ring--4 { animation: ring-breathe 14s ease-in-out -6s infinite; }
+#Skills .diamond-ring--5 { animation: ring-breathe 15s ease-in-out -8s infinite; }
+
+/* Per-layer orbit durations and staggered delays are set by the diamond map script. */
+
+#Skills .tech-node:hover,
+#Skills .tech-node:focus-visible,
+#Skills .tech-node.is-selected {
   animation-play-state: paused;
 }
 
-@media (max-width: 700px) {
-  #Skills .skills-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 960px) {
+  #Skills .diamond-stage {
+    width: min(100%, 680px);
   }
 
-  #Skills .skill-group--primary {
-    grid-column: auto;
+  #Skills .tech-node {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+
+  #Skills .tech-node img,
+  #Skills .tech-node svg {
+    width: 15px;
+    height: 15px;
   }
 }
 
-@media (max-width: 480px) {
-  #Skills .skill-group {
-    padding: 17px;
+@media (max-width: 720px) {
+  #Skills .diamond-legend {
+    display: none;
   }
 
-  #Skills .skill-group--primary {
-    padding: 20px 16px;
-  }
-
-  #Skills .skill-group--primary .tech-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  #Skills .diamond-stage {
+    aspect-ratio: auto;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
+    padding: 12px 0;
   }
 
-  #Skills .skill-group--primary .tech-tile {
-    min-height: 68px;
+  #Skills .diamond-svg {
+    display: none;
   }
 
-  #Skills .tech-grid {
-    grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
-    gap: 9px;
+  #Skills .diamond-core {
+    position: static;
+    transform: rotate(0deg);
+    width: 100%;
+    height: auto;
+    padding: 14px 18px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px var(--color-shadow);
+    margin-bottom: 6px;
   }
 
-  #Skills .tech-tile {
-    min-height: 64px;
+  #Skills .diamond-core-inner {
+    transform: rotate(0deg);
+  }
+
+  #Skills .diamond-core-title br {
+    display: none;
+  }
+
+  #Skills .tech-node {
+    position: static;
+    offset-path: none;
+    offset-distance: 0%;
+    offset-position: normal;
+    animation: none;
+    transform: none;
+    scale: 1;
+    left: auto;
+    top: auto;
+    padding: 8px 13px;
+    font-size: 0.82rem;
+  }
+
+  #Skills .tech-node:hover,
+  #Skills .tech-node:focus-visible,
+  #Skills .tech-node.is-selected {
+    transform: translateY(-2px);
+    scale: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #Skills .skill-group,
-  #Skills .tech-tile,
-  #Skills .tech-tooltip {
-    transition: none;
+  #Skills .diamond-core-glow,
+  #Skills .diamond-core,
+  #Skills .diamond-axes line,
+  #Skills .diamond-ring {
+    animation: none !important;
   }
 
-  #Skills .skill-group:hover,
-  #Skills .tech-tile:hover,
-  #Skills .tech-tile:focus {
-    transform: none;
+  #Skills .tech-node {
+    animation: none !important;
+    will-change: auto;
   }
 
-  #Skills .skill-group--primary::before,
-  #Skills .skill-group--primary::after,
-  #Skills .skill-group--primary .tech-tile:nth-child(2n) {
-    animation: none;
+  #Skills .tech-node,
+  #Skills .legend-chip,
+  #Skills .diamond-ring,
+  #Skills .tech-inspector {
+    transition: none !important;
+  }
+
+  #Skills .tech-node:hover,
+  #Skills .tech-node:focus-visible,
+  #Skills .tech-node.is-selected {
+    scale: 1.08;
   }
 }
-
 /* ==== CONTACT ==== */
 .contact-content {
   background: var(--color-surface);
