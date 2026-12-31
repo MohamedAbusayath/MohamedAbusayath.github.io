@@ -60,7 +60,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026.3" />
+  <link rel="stylesheet" href="style.css?v=2026.4" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
@@ -686,103 +686,189 @@
     </section>
 
     <!-- ===== SKILLS SECTION ===== -->
-    <section id="Skills">
-      <h2>Technical Skills</h2>
+    <section id="Skills" class="skills-section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical Arsenal</h2>
+      <p class="skills-intro">Technologies, tools and platforms I use to build modern backend applications.</p>
       <div class="skills-grid">
+        <article class="skill-group skill-group--primary" aria-labelledby="skills-backend">
+          <div class="skill-group-heading">
+            <h3 id="skills-backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Development</h3>
+            <span class="skill-group-label">Primary focus</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Node.js">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Node.js</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Express.js">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Express.js</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="JavaScript">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">JavaScript</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="TypeScript">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">TypeScript</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="REST APIs">
+              <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+              <span class="tech-tooltip" aria-hidden="true">REST APIs</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="WebSockets">
+              <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
+              <span class="tech-tooltip" aria-hidden="true">WebSockets</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Socket.IO">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Socket.IO</span>
+            </div>
+          </div>
+        </article>
 
-        <!-- Core Programming -->
-        <div class="skill-card">
-          <h3><i class="fa-solid fa-code"></i> Programming Languages</h3>
-          <div class="skill">
-            <p>Java</p>
-            <div class="skill-bar"><span data-width="95%"></span></div>
+        <article class="skill-group" aria-labelledby="skills-databases">
+          <div class="skill-group-heading">
+            <h3 id="skills-databases"><i class="fa-solid fa-database" aria-hidden="true"></i> Databases &amp; ORM</h3>
+            <span class="skill-group-label">Data layer</span>
           </div>
-          <div class="skill">
-            <p>JavaScript</p>
-            <div class="skill-bar"><span data-width="90%"></span></div>
+          <div class="tech-grid">
+            <div class="tech-tile" tabindex="0" role="img" aria-label="MongoDB">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">MongoDB</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="PostgreSQL">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">PostgreSQL</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="MySQL">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">MySQL</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Redis">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Redis</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Mongoose">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongoose/mongoose-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Mongoose</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Sequelize">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sequelize/sequelize-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Sequelize</span>
+            </div>
           </div>
-          <div class="skill">
-            <p>SQL</p>
-            <div class="skill-bar"><span data-width="85%"></span></div>
-          </div>
-        </div>
+        </article>
 
-        <!-- Frameworks -->
-        <div class="skill-card">
-          <h3><i class="fa-solid fa-layer-group"></i> Frameworks & Libraries</h3>
-          <div class="skill">
-            <p>Spring Boot</p>
-            <div class="skill-bar"><span data-width="95%"></span></div>
+        <article class="skill-group" aria-labelledby="skills-integrations">
+          <div class="skill-group-heading">
+            <h3 id="skills-integrations"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Authentication &amp; Integrations</h3>
+            <span class="skill-group-label">Backend essentials</span>
           </div>
-          <div class="skill">
-            <p>Express.js</p>
-            <div class="skill-bar"><span data-width="45%"></span></div>
+          <div class="tech-grid">
+            <div class="tech-tile" tabindex="0" role="img" aria-label="JWT Authentication">
+              <i class="fa-solid fa-key" aria-hidden="true"></i>
+              <span class="tech-tooltip" aria-hidden="true">JWT Authentication</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Role-Based Access Control">
+              <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+              <span class="tech-tooltip" aria-hidden="true">Role-Based Access Control</span>
+            </div>
+            <div class="tech-tile tech-tile--razorpay" tabindex="0" role="img" aria-label="Razorpay Integration">
+              <span class="tech-lettermark" aria-hidden="true">R</span>
+              <span class="tech-tooltip" aria-hidden="true">Razorpay Integration</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Cloudinary">
+              <img src="https://cdn.simpleicons.org/cloudinary" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Cloudinary</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Third-Party API Integration">
+              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+              <span class="tech-tooltip" aria-hidden="true">Third-Party API Integration</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Webhooks">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span class="tech-tooltip" aria-hidden="true">Webhooks</span>
+            </div>
           </div>
-          <div class="skill">
-            <p>React.js</p>
-            <div class="skill-bar"><span data-width="45%"></span></div>
-          </div>
+        </article>
 
-        </div>
+        <article class="skill-group" aria-labelledby="skills-tools">
+          <div class="skill-group-heading">
+            <h3 id="skills-tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Development Tools</h3>
+            <span class="skill-group-label">Daily workflow</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Git">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Git</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="GitHub">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">GitHub</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Postman">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Postman</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="VS Code">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">VS Code</span>
+            </div>
+          </div>
+        </article>
 
-        <!-- Database & Tools -->
-        <div class="skill-card">
-          <h3><i class="fa-solid fa-database"></i> Databases & Tools</h3>
-          <div class="skill">
-            <p>MySQL</p>
-            <div class="skill-bar"><span data-width="90%"></span></div>
+        <article class="skill-group skill-group--ai" aria-labelledby="skills-ai">
+          <div class="skill-group-heading">
+            <h3 id="skills-ai"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI Tools &amp; AI-Assisted Development</h3>
+            <span class="skill-group-label">AI-assisted workflow</span>
           </div>
-          <div class="skill">
-            <p>MongoDB </p>
-            <div class="skill-bar"><span data-width="40%"></span></div>
+          <div class="tech-grid">
+            <div class="tech-tile tech-tile--ai" tabindex="0" role="img" aria-label="OpenAI Codex, AI coding agent">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Codex — AI coding agent</span>
+            </div>
+            <div class="tech-tile tech-tile--ai tech-tile--antigravity" tabindex="0" role="img" aria-label="Google Antigravity, AI-powered development environment">
+              <svg class="antigravity-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <circle cx="24" cy="24" r="5" fill="currentColor"></circle>
+                <ellipse cx="24" cy="24" rx="18" ry="8" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-35 24 24)"></ellipse>
+                <ellipse cx="24" cy="24" rx="18" ry="8" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(35 24 24)"></ellipse>
+                <circle cx="39" cy="13" r="2.5" fill="#E9A77E"></circle>
+                <circle cx="9" cy="34" r="2.5" fill="#AFC67A"></circle>
+              </svg>
+              <span class="tech-tooltip" aria-hidden="true">Antigravity — AI-powered development environment</span>
+            </div>
+            <div class="tech-tile tech-tile--ai" tabindex="0" role="img" aria-label="GitHub Copilot, AI coding assistant">
+              <img src="https://cdn.simpleicons.org/githubcopilot/171717" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">GitHub Copilot — AI coding assistant</span>
+            </div>
           </div>
-          <div class="skill">
-            <p>VS Code / Eclipse</p>
-            <div class="skill-bar"><span data-width="85%"></span></div>
-          </div>
-          <div class="skill">
-            <p>Git & GitHub</p>
-            <div class="skill-bar"><span data-width="60%"></span></div>
-          </div>
-        </div>
+        </article>
 
-        <div class="skill-card">
-          <h3><i class="fa-solid fa-vial"></i> Testing & API Tools</h3>
-
-          <div class="skill">
-            <p>Postman</p>
-            <div class="skill-bar"><span data-width="90%"></span></div>
+        <article class="skill-group" aria-labelledby="skills-additional">
+          <div class="skill-group-heading">
+            <h3 id="skills-additional"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Additional Technologies</h3>
+            <span class="skill-group-label">Broader toolkit</span>
           </div>
-          <div class="skill">
-            <p>Selenium</p>
-            <div class="skill-bar"><span data-width="85%"></span></div>
+          <div class="tech-grid">
+            <div class="tech-tile" tabindex="0" role="img" aria-label="React.js">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">React.js</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="Next.js">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">Next.js</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="HTML5">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">HTML5</span>
+            </div>
+            <div class="tech-tile" tabindex="0" role="img" aria-label="CSS3">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="tech-tooltip" aria-hidden="true">CSS3</span>
+            </div>
           </div>
-          <div class="skill">
-            <p>JUnit</p>
-            <div class="skill-bar"><span data-width="88%"></span></div>
-          </div>
-          <div class="skill">
-            <p> Cucumber (BDD)</p>
-            <div class="skill-bar"><span data-width="88%"></span></div>
-          </div>
-        </div>
-        <!-- Soft Skills -->
-        <div class="skill-card">
-          <h3><i class="fa-solid fa-user-check"></i> Soft Skills</h3>
-          <div class="skill">
-            <p>Problem Solving</p>
-            <div class="skill-bar"><span data-width="90%"></span></div>
-          </div>
-          <div class="skill">
-            <p>Team Collaboration</p>
-            <div class="skill-bar"><span data-width="85%"></span></div>
-          </div>
-          <div class="skill">
-            <p>Adaptability & Communication</p>
-            <div class="skill-bar"><span data-width="88%"></span></div>
-          </div>
-        </div>
-
+        </article>
       </div>
     </section>
 
@@ -1098,7 +1184,7 @@
     });
 
     /* ==== SCROLL REVEAL ANIMATION ==== */
-    const revealElements = document.querySelectorAll('section, .project-card, .certificate-card, .skill-card, .education-card, .internship-card, .hero-text, .hero-image, .timeline-item');
+    const revealElements = document.querySelectorAll('section, .project-card, .certificate-card, .skill-group, .education-card, .internship-card, .hero-text, .hero-image, .timeline-item');
 
     // Add reveal class to all elements initially
     revealElements.forEach(el => el.classList.add('reveal'));
@@ -1117,7 +1203,7 @@
 
     /* ==== 3D TILT EFFECT (Modern) ==== */
     // Select all cards
-    const tiltCards = document.querySelectorAll('.project-card, .certificate-card, .skill-card, .education-card, .internship-card, .timeline-content');
+    const tiltCards = document.querySelectorAll('.project-card, .certificate-card, .education-card, .internship-card, .timeline-content');
 
     tiltCards.forEach(card => {
       card.addEventListener('mousemove', (e) => {
@@ -1313,19 +1399,6 @@
     });
 
     renderCertificatePagination();
-
-    // Skill Bar Animation (Retained)
-    const skillBars = document.querySelectorAll('.skill-bar span');
-    const animateSkills = () => {
-      skillBars.forEach(bar => {
-        const rect = bar.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          bar.style.width = bar.dataset.width;
-        }
-      });
-    };
-    window.addEventListener('scroll', animateSkills);
-    window.addEventListener('load', animateSkills);
 
     // Load projects from GitHub when the page is ready
     document.addEventListener('DOMContentLoaded', loadGitHubProjects);
