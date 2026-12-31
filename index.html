@@ -83,7 +83,6 @@
       <a href="#Education">Education</a>
       <a href="#Experience">Experience</a>
       <a href="#Contact">Contact</a>
-      <a href="/resume/MOHAMED_ABUSAYATH_S_RESUME__Copy_.pdf" target="_blank" class="resume-btn">Resume</a>
     </nav>
   </header>
 
@@ -621,9 +620,8 @@
 
       </div>
       <div class="projects-pagination" aria-label="Projects pagination">
-        <button type="button" class="pagination-btn" id="projects-prev">Previous</button>
-        <div class="pagination-pages" id="projects-pages"></div>
-        <button type="button" class="pagination-btn" id="projects-next">Next</button>
+        <button type="button" class="pagination-btn" id="projects-prev">&larr; Previous</button>
+        <button type="button" class="pagination-btn" id="projects-next">Next &rarr;</button>
       </div>
     </section>
 
@@ -679,9 +677,8 @@
         </div>
       </div>
       <div class="certificates-pagination" aria-label="Certificates pagination">
-        <button type="button" class="pagination-btn" id="certificates-prev">Previous</button>
-        <div class="pagination-pages" id="certificates-pages"></div>
-        <button type="button" class="pagination-btn" id="certificates-next">Next</button>
+        <button type="button" class="pagination-btn" id="certificates-prev">&larr; Previous</button>
+        <button type="button" class="pagination-btn" id="certificates-next">Next &rarr;</button>
       </div>
     </section>
 
@@ -1410,7 +1407,6 @@
     /* ==== PAGINATION LOGIC ==== */
     const projectsPrevBtn = document.getElementById('projects-prev');
     const projectsNextBtn = document.getElementById('projects-next');
-    const projectsPages = document.getElementById('projects-pages');
     const projectsPerPage = 3;
     let currentProjectPage = 1;
 
@@ -1427,22 +1423,8 @@
           card.style.display = (index >= startIndex && index < endIndex) ? 'block' : 'none';
         });
 
-        projectsPages.innerHTML = '';
-
-        for (let page = 1; page <= totalProjectPages; page += 1) {
-          const pageBtn = document.createElement('button');
-          pageBtn.type = 'button';
-          pageBtn.className = `pagination-number${page === currentProjectPage ? ' active' : ''}`;
-          pageBtn.textContent = page;
-          pageBtn.addEventListener('click', () => {
-            currentProjectPage = page;
-            renderPage();
-          });
-          projectsPages.appendChild(pageBtn);
-        }
-
         projectsPrevBtn.disabled = currentProjectPage === 1;
-        projectsNextBtn.disabled = currentProjectPage === totalProjectPages;
+        projectsNextBtn.disabled = currentProjectPage >= totalProjectPages;
       };
 
       projectsPrevBtn.addEventListener('click', () => {
@@ -1468,7 +1450,6 @@
     const certificateCards = Array.from(document.querySelectorAll('#Certificates .certificate-card'));
     const certificatesPrevBtn = document.getElementById('certificates-prev');
     const certificatesNextBtn = document.getElementById('certificates-next');
-    const certificatesPages = document.getElementById('certificates-pages');
     const certificatesPerPage = 3;
     let currentCertificatePage = 1;
 
@@ -1481,22 +1462,8 @@
         card.style.display = index >= startIndex && index < endIndex ? 'block' : 'none';
       });
 
-      certificatesPages.innerHTML = '';
-
-      for (let page = 1; page <= totalCertificatePages; page += 1) {
-        const pageBtn = document.createElement('button');
-        pageBtn.type = 'button';
-        pageBtn.className = `pagination-number${page === currentCertificatePage ? ' active' : ''}`;
-        pageBtn.textContent = page;
-        pageBtn.addEventListener('click', () => {
-          currentCertificatePage = page;
-          renderCertificatePagination();
-        });
-        certificatesPages.appendChild(pageBtn);
-      }
-
       certificatesPrevBtn.disabled = currentCertificatePage === 1;
-      certificatesNextBtn.disabled = currentCertificatePage === totalCertificatePages;
+      certificatesNextBtn.disabled = currentCertificatePage >= totalCertificatePages;
     };
 
     certificatesPrevBtn.addEventListener('click', () => {
@@ -1648,6 +1615,7 @@
       // Diamond orbit setup: every node follows the exact SVG diamond
       // Continuous Diamond Orbit Path (rAF for 100% cross-browser & mobile accuracy)
       const ringRadii = { '1': 175, '2': 250, '3': 325, '4': 400, '5': 470 };
+      const mobileRingRadii = { '1': 235, '2': 295, '3': 355, '4': 415, '5': 475 };
       const ringDurations = { '1': 35000, '2': 42000, '3': 48000, '4': 55000, '5': 55000 };
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1656,12 +1624,13 @@
       Object.keys(ringRadii).forEach(layer => {
         const layerNodes = nodes.filter(n => n.dataset.layer === layer);
         const duration = ringDurations[layer];
+        const layerPhase = (Number(layer) - 1) * 0.125;
         layerNodes.forEach((node, idx) => {
           const item = {
             node,
             layer,
             duration,
-            progress: idx / layerNodes.length,
+            progress: (idx / layerNodes.length + layerPhase) % 1,
             paused: false
           };
           orbitItems.push(item);
@@ -1703,7 +1672,8 @@
             if (!reducedMotion && !isPaused) {
               item.progress = (item.progress + dt / item.duration) % 1;
             }
-            const r = ringRadii[item.layer] * scale;
+            const activeRadii = window.innerWidth <= 720 ? mobileRingRadii : ringRadii;
+            const r = activeRadii[item.layer] * scale;
             const pt = getDiamondPoint(item.progress, cx, cy, r);
             const s = isPaused ? 1.14 : 1;
             item.node.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0) translate(-50%, -50%) scale(${s})`;
